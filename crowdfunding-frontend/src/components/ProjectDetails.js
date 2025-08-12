@@ -17,7 +17,6 @@ export default function ProjectDetails({ user }){
   const { id } = useParams();
   const [project, setProject] = useState(null);
   const [amount, setAmount] = useState('');
-  const [selectedReward, setSelectedReward] = useState(null);
   const [showPayment, setShowPayment] = useState(false);
   const [paymentData, setPaymentData] = useState({
     cardNumber: '',
@@ -41,7 +40,6 @@ export default function ProjectDetails({ user }){
   async function handleFund(){
     if(!user){ alert('Please login to fund'); return; }
     if(!amount || Number(amount) <= 0){ alert('Enter valid amount'); return; }
-    if(!selectedReward){ alert('Select a reward tier'); return; }
     if(!showPayment) { setShowPayment(true); return; }
 
     // Validate payment data
@@ -54,20 +52,22 @@ export default function ProjectDetails({ user }){
       amount: Number(amount),
       investorId: user.id,
       projectId: project.id,
-      rewardId: selectedReward.id,
       payment: paymentData
     };
 
+    console.log('Making investment:', inv);
+
     try {
-      await invest(inv);
+      const result = await invest(inv);
+      console.log('Investment successful:', result);
       const updated = await getProject(id);
       setProject(updated);
       setAmount('');
-      setSelectedReward(null);
       setShowPayment(false);
       setPaymentData({ cardNumber: '', cardType: 'credit', cardholderName: '', expiryDate: '', cvv: '' });
       alert('Thanks for funding!');
     } catch(err){
+      console.error('Investment failed:', err);
       alert(err.message || 'Funding failed');
     }
   }
@@ -91,20 +91,14 @@ export default function ProjectDetails({ user }){
         </p>
         
         <div className="rewards-section">
-          <h4>Rewards</h4>
+          <h4>Available Rewards</h4>
           <div className="rewards-list">
             {project.rewards && project.rewards.length > 0 ? (
               <div className="reward-options">
                 {project.rewards.map(r => (
-                  <label key={r.id} className={`reward-option ${selectedReward?.id===r.id ? 'selected' : ''}`}>
-                    <input 
-                      type="radio" 
-                      name="reward" 
-                      checked={selectedReward?.id===r.id} 
-                      onChange={()=>setSelectedReward(r)} 
-                    />
+                  <div key={r.id} className="reward-display">
                     <span><strong>{r.description}</strong> (Min: {usd(r.minimumContribution)})</span>
-                  </label>
+                  </div>
                 ))}
               </div>
             ) : <span>No rewards specified.</span>}

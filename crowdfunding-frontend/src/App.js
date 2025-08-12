@@ -6,6 +6,7 @@ import ProjectDetails from "./components/ProjectDetails";
 import CreateProject from "./components/CreateProject";
 import MyProjects from "./components/MyProjects";
 import MyInvestments from "./components/MyInvestments";
+import MyRewards from "./components/MyRewards";
 import Navbar from "./components/Navbar";
 import About from "./components/About";
 import EditProject from "./components/EditProject";
@@ -44,6 +45,7 @@ function App() {
             <Route path="/create" element={isLoggedIn ? <CreateProject user={user} /> : <Navigate to="/auth" />} />
             <Route path="/users/:id/projects" element={isLoggedIn ? <MyProjects user={user} /> : <Navigate to="/auth" />} />
             <Route path="/users/:id/investments" element={isLoggedIn ? <MyInvestments user={user} /> : <Navigate to="/auth" />} />
+            <Route path="/users/:id/rewards" element={isLoggedIn ? <MyRewards user={user} /> : <Navigate to="/auth" />} />
           </Routes>
         </main>
         <Footer />

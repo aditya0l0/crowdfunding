@@ -1,6 +1,7 @@
 package com.itvedant.crowdfunding.model;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 
 @Entity
 public class Investment {
@@ -9,6 +10,7 @@ public class Investment {
     private Long id;
 
     private double amount;
+    private LocalDateTime createdAt = LocalDateTime.now();
 
     @ManyToOne
     @JoinColumn(name = "user_id")
@@ -37,4 +39,6 @@ public class Investment {
     public void setReward(Reward reward) { this.reward = reward; }
     public java.util.List<Payment> getPayments() { return payments; }
     public void setPayments(java.util.List<Payment> payments) { this.payments = payments; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

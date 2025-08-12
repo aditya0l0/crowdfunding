@@ -4,7 +4,7 @@ import { login, signup } from '../api';
 function Logo() {
   return (
     <div className="auth-logo">
-      <span className="logo-icon">💰</span>
+      <span className="logo-icon">🚀</span>
       <span className="logo-text">CrowdFundr</span>
     </div>
   );

@@ -5,13 +5,16 @@ import com.itvedant.crowdfunding.service.*;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.stream.Collectors;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @RestController
 @RequestMapping("/api/projects")
 @CrossOrigin(origins = "http://localhost:3000")
 class ProjectController {
     private final ProjectService service;
+    private static final Logger logger = LoggerFactory.getLogger(ProjectController.class);
+    
     public ProjectController(ProjectService service) { this.service = service; }
 
     static class RewardDTO {
@@ -52,7 +55,16 @@ class ProjectController {
 
     @PostMapping
     public ProjectDTO create(@RequestBody Project project) {
-        return new ProjectDTO(service.save(project));
+        logger.info("Creating project: {}", project.getTitle());
+        logger.info("Project rewards count: {}", project.getRewards() != null ? project.getRewards().size() : 0);
+        
+        // Ensure the project is properly saved with rewards
+        Project savedProject = service.save(project);
+        
+        logger.info("Project created with ID: {}", savedProject.getId());
+        logger.info("Saved project rewards count: {}", savedProject.getRewards() != null ? savedProject.getRewards().size() : 0);
+        
+        return new ProjectDTO(savedProject);
     }
 
     @GetMapping("/{id}")

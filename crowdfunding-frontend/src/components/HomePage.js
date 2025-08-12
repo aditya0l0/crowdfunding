@@ -20,6 +20,7 @@ export default function HomePage(){
 
   useEffect(()=>{
     fetchProjects().then(list=>{
+      console.log('Fetched projects:', list);
       if(q) {
         const filtered = list.filter(p => p.title?.toLowerCase().includes(q.toLowerCase()));
         setProjects(filtered);

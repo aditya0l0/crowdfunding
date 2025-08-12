@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 function Logo() {
   return (
     <div className="logo">
-      <span className="logo-icon">💰</span>
+      <span className="logo-icon">🚀</span>
       <span className="logo-text">CrowdFundr</span>
     </div>
   );
@@ -62,6 +62,9 @@ export default function Navbar({user, onLogout}){
                   </Link>
                   <Link to={`/users/${user.id}/investments`} onClick={() => setShowProfileDropdown(false)}>
                     💼 My Investments
+                  </Link>
+                  <Link to={`/users/${user.id}/rewards`} onClick={() => setShowProfileDropdown(false)}>
+                    🎁 My Rewards
                   </Link>
                   <Link to="/create" onClick={() => setShowProfileDropdown(false)}>
                     ➕ Create Project

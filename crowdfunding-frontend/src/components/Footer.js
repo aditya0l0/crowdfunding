@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer-content">
         <div className="footer-section">
           <div className="footer-logo">
-            <span className="logo-icon">💰</span>
+            <span className="logo-icon">🚀</span>
             <span className="logo-text">CrowdFundr</span>
           </div>
           <p className="footer-description">

@@ -66,12 +66,7 @@ export async function fetchMyProjects(userId) {
 }
 
 export async function fetchMyInvestments(userId) {
-  try {
-    const res = await fetch(`${API_BASE}/investments/user/${userId}`);
-    if (res.ok) return handleRes(res);
-  } catch {}
-  const res2 = await fetch(`${API_BASE}/investments`);
-  if (!res2.ok) return [];
-  const invs = await handleRes(res2);
-  return invs.filter(i => i.investor && i.investor.id === userId);
+  const res = await fetch(`${API_BASE}/investments/user/${userId}`);
+  if (!res.ok) throw new Error('Failed to fetch investments');
+  return handleRes(res);
 }
